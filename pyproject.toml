@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terminalpoker"
+version = "0.1.0"
+description = "Play No-Limit Texas Hold'em poker in your terminal, with AI opponents and a fetch.ai-ready engine."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Anthony Kobzar" }]
+keywords = ["poker", "texas-holdem", "terminal", "tui", "cli", "game", "fetchai", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+]
+dependencies = []
+
+[project.optional-dependencies]
+fetchai = ["uagents>=0.25"]
+dev = ["pytest>=7.0", "uagents>=0.25"]
+
+[project.scripts]
+terminalpoker = "terminalpoker.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/anthonykobzar/terminalpoker"
+
+[tool.setuptools.packages.find]
+include = ["terminalpoker*"]
